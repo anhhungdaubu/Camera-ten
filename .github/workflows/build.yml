@@ -25,6 +25,7 @@ jobs:
       - name: Extract Android project
         run: |
           unzip -o "CAMERA_TIME_Android17_Source(1).zip" -d .
+          sed -i '/^package /a import android.app.AlertDialog' app/src/main/java/com/cameratime/app/MainActivity.kt
           cat >> app/build.gradle.kts <<'EOF'
 
           android {
